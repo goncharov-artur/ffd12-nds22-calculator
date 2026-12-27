@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ffd12-nds22-calculator"
+version = "0.1.0"
+description = "Exact Decimal calculator and FFD 1.2 JSON tag generator for Russian VAT 22% and USN 5-7% correction receipts (2027)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Artur Goncharov", email = "paladei702@gmail.com" },
+]
+keywords = ["ffd-12", "nds-2027", "nds-22", "usn-5", "usn-7", "kkt", "54-fz", "1c", "ofd"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.urls]
+Homepage = "https://gad-production.ru/instrumenty/chek-korrekcii-nds-22/"
+Repository = "https://github.com/goncharov-artur/ffd12-nds22-calculator"
+"Online Calculator" = "https://gad-production.ru/instrumenty/chek-korrekcii-nds-22/"
+"Desktop Edition" = "https://gad-production.ru/korrektor-nds-sno/"
+
+[project.scripts]
+ffd12-nds22 = "ffd12_nds22.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ffd12_nds22*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
